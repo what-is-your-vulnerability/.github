@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TAKI 진단 흐름</title>
+  <!-- TAKI Organization README 다이어그램 원본. 색과 글꼴은 TAKI Engine·Server·Frontend 다이어그램과 같은 기준(navy #182454, teal #0f766e/#2dd4bf, 시스템 글꼴).
+       라이트 색은 SVG 속성, 다크 색은 아래 @media (prefers-color-scheme: dark) 규칙이 덮어쓴다. SVG 다시 만들기는 assets/diagrams/README.md 참고. -->
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper: #f8fafc;
+      --color-ink: #182454;
+      --color-muted: #475569;
+      --font-sans: Pretendard, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+      --font-serif: 'Instrument Serif', 'Noto Serif KR', serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1200px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
+    h1 { font-family: var(--font-serif); font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 800px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+    @media (prefers-color-scheme: dark) {
+      :root { --color-paper: #0b1120; --color-ink: #f1f5f9; --color-muted: #94a3b8; }
+    }
+    @media (prefers-color-scheme: dark) {
+      .bg, .mask { fill: #0b1120; }
+      .mask-z { fill: #121827; }
+      .n-std { fill: #111a2e; stroke: #cbd5e1; }
+      .n-in { fill: rgba(148,163,184,0.10); stroke: #8a9ab0; }
+      .n-opt { fill: rgba(241,245,249,0.02); stroke: #8a9ab0; }
+      .n-ext { fill: rgba(147,180,255,0.06); stroke: #93b4ff; }
+      .n-focal { fill: rgba(45,212,191,0.10); stroke: #2dd4bf; }
+      .zone { fill: rgba(241,245,249,0.03); stroke: rgba(241,245,249,0.16); }
+      .tg { stroke: rgba(241,245,249,0.35); }
+      .tg-acc { stroke: rgba(45,212,191,0.55); }
+      .tg-link { stroke: rgba(147,180,255,0.50); }
+      .hair { stroke: rgba(241,245,249,0.16); }
+      .t-ink { fill: #f1f5f9; }
+      .t-muted { fill: #94a3b8; }
+      .t-soft { fill: #8a9ab0; }
+      .t-acc { fill: #2dd4bf; }
+      .t-link { fill: #93b4ff; }
+      .w { stroke: #94a3b8; }
+      .w-acc { stroke: #2dd4bf; }
+      .w-link { stroke: #93b4ff; }
+      .m { fill: #94a3b8; }
+      .m-acc { fill: #2dd4bf; }
+      .m-link { fill: #93b4ff; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">TAKI · Diagnosis Flow</p>
+    <h1>TAKI 진단 흐름</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 800 480" width="800" height="480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diagnosis-flow-title diagnosis-flow-desc">
+        <title id="diagnosis-flow-title">TAKI 진단 흐름</title>
+        <desc id="diagnosis-flow-desc">설계 문서와 소스코드, 선택적인 SAST 결과를 입력으로 진단 기준을 도출하고, API 호출 경로를 분석해 AI가 점검한 뒤 근거를 코드 원문과 대조해 리포트를 만들고, 개발자가 수정하면 재진단하는 흐름.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="m" points="0 0, 8 3, 0 6" fill="#475569"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="m-acc" points="0 0, 8 3, 0 6" fill="#0f766e"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="m-link" points="0 0, 8 3, 0 6" fill="#254da0"/></marker>
+        </defs>
+        <rect class="bg" width="100%" height="100%" fill="#f8fafc"/>
+        <path class="w" d="M 96,120 V 200" fill="none" stroke="#475569" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <path class="w" d="M 248,120 V 200" fill="none" stroke="#475569" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path class="w" d="M 400,120 V 200" fill="none" stroke="#475569" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <path class="w" d="M 160,232 H 184" fill="none" stroke="#475569" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path class="w" d="M 312,232 H 336" fill="none" stroke="#475569" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path class="w" d="M 464,232 H 488" fill="none" stroke="#475569" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path class="w-acc" d="M 616,232 H 640" fill="none" stroke="#0f766e" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+        <path class="w" d="M 704,264 V 344" fill="none" stroke="#475569" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path class="w" d="M 640,376 H 256 Q 248,376 248,368 V 264" fill="none" stroke="#475569" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <rect class="mask" x="350" y="352" width="196" height="16" rx="2" fill="#f8fafc"/>
+        <text x="448" y="364.5" class="t-soft" fill="#526077" font-size="12" font-weight="500" font-family="Pretendard, Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif" text-anchor="middle">수정 후 재진단 · 이전 결과와 비교</text>
+        <!-- 노드: 설계 문서 -->
+        <rect class="mask" x="32" y="56" width="128" height="64" rx="6" fill="#f8fafc"/>
+        <rect class="n-opt" x="32" y="56" width="128" height="64" rx="6" fill="rgba(24,36,84,0.02)" stroke="#526077" stroke-width="1" stroke-dasharray="4,3"/>
+        <rect class="tg" x="40" y="64" width="20" height="12" rx="2" fill="none" stroke="rgba(24,36,84,0.35)" stroke-width="0.8"/>
+        <text x="50" y="73" class="t-soft" fill="#526077" font-size="7" font-weight="500" font-family="&#x27;IBM Plex Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">선택</text>
+        <text x="96" y="93.5" class="t-ink" fill="#182454" font-size="13" font-weight="600" font-family="Pretendard, Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif" text-anchor="middle">설계 문서</text>
+        <text x="96" y="109" class="t-muted" fill="#475569" font-size="11" font-weight="400" font-family="Pretendard, Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif" text-anchor="middle">가이드라인 · 사내 규정</text>
+        <!-- 노드: 소스코드 -->
+        <rect class="mask" x="184" y="56" width="128" height="64" rx="6" fill="#f8fafc"/>
+        <rect class="n-in" x="184" y="56" width="128" height="64" rx="6" fill="rgba(71,85,105,0.10)" stroke="#526077" stroke-width="1"/>
+        <rect class="tg" x="192" y="64" width="20" height="12" rx="2" fill="none" stroke="rgba(24,36,84,0.35)" stroke-width="0.8"/>
+        <text x="202" y="73" class="t-soft" fill="#526077" font-size="7" font-weight="500" font-family="&#x27;IBM Plex Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">입력</text>
+        <text x="248" y="93.5" class="t-ink" fill="#182454" font-size="13" font-weight="600" font-family="Pretendard, Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif" text-anchor="middle">소스코드</text>
+        <text x="248" y="109" class="t-muted" fill="#475569" font-size="11" font-weight="400" font-family="Pretendard, Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif" text-anchor="middle">GitHub · 로컬 폴더</text>
+        <!-- 노드: SAST 결과 -->
+        <rect class="mask" x="336" y="56" width="128" height="64" rx="6" fill="#f8fafc"/>
+        <rect class="n-opt" x="336" y="56" width="128" height="64" rx="6" fill="rgba(24,36,84,0.02)" stroke="#526077" stroke-width="1" stroke-dasharray="4,3"/>
+        <rect class="tg" x="344" y="64" width="20" height="12" rx="2" fill="none" stroke="rgba(24,36,84,0.35)" stroke-width="0.8"/>
+        <text x="354" y="73" class="t-soft" fill="#526077" font-size="7" font-weight="500" font-family="&#x27;IBM Plex Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">선택</text>
+        <text x="400" y="93.5" class="t-ink" fill="#182454" font-size="13" font-weight="600" font-family="Pretendard, Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif" text-anchor="middle">SAST 결과</text>
+        <text x="400" y="109" class="t-muted" fill="#475569" font-size="9" font-weight="400" font-family="&#x27;IBM Plex Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">Semgrep · CodeQL</text>
+        <!-- 노드: 진단 기준 도출 -->
+        <rect class="mask" x="32" y="200" width="128" height="64" rx="6" fill="#f8fafc"/>
+        <rect class="n-std" x="32" y="200" width="128" height="64" rx="6" fill="#ffffff" stroke="#182454" stroke-width="1"/>
+        <rect class="tg" x="40" y="208" width="20" height="12" rx="2" fill="none" stroke="rgba(24,36,84,0.35)" stroke-width="0.8"/>
+        <text x="50" y="217" class="t-soft" fill="#526077" font-size="7" font-weight="500" font-family="&#x27;IBM Plex Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">01</text>
+        <text x="96" y="237.5" class="t-ink" fill="#182454" font-size="13" font-weight="600" font-family="Pretendard, Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif" text-anchor="middle">진단 기준 도출</text>
+        <text x="96" y="253" class="t-muted" fill="#475569" font-size="11" font-weight="400" font-family="Pretendard, Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif" text-anchor="middle">승인한 규칙 · 기본 통제</text>
+        <!-- 노드: 코드 문맥 분석 -->
+        <rect class="mask" x="184" y="200" width="128" height="64" rx="6" fill="#f8fafc"/>
+        <rect class="n-std" x="184" y="200" width="128" height="64" rx="6" fill="#ffffff" stroke="#182454" stroke-width="1"/>
+        <rect class="tg" x="192" y="208" width="20" height="12" rx="2" fill="none" stroke="rgba(24,36,84,0.35)" stroke-width="0.8"/>
+        <text x="202" y="217" class="t-soft" fill="#526077" font-size="7" font-weight="500" font-family="&#x27;IBM Plex Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">02</text>
+        <text x="248" y="237.5" class="t-ink" fill="#182454" font-size="13" font-weight="600" font-family="Pretendard, Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif" text-anchor="middle">코드 문맥 분석</text>
+        <text x="248" y="253" class="t-muted" fill="#475569" font-size="11" font-weight="400" font-family="Pretendard, Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif" text-anchor="middle">API 호출 경로 · 데이터</text>
+        <!-- 노드: AI 점검 -->
+        <rect class="mask" x="336" y="200" width="128" height="64" rx="6" fill="#f8fafc"/>
+        <rect class="n-std" x="336" y="200" width="128" height="64" rx="6" fill="#ffffff" stroke="#182454" stroke-width="1"/>
+        <rect class="tg" x="344" y="208" width="20" height="12" rx="2" fill="none" stroke="rgba(24,36,84,0.35)" stroke-width="0.8"/>
+        <text x="354" y="217" class="t-soft" fill="#526077" font-size="7" font-weight="500" font-family="&#x27;IBM Plex Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">03</text>
+        <text x="400" y="237.5" class="t-ink" fill="#182454" font-size="13" font-weight="600" font-family="Pretendard, Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif" text-anchor="middle">AI 점검</text>
+        <text x="400" y="253" class="t-muted" fill="#475569" font-size="11" font-weight="400" font-family="Pretendard, Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif" text-anchor="middle">LLM이 근거 탐색</text>
+        <!-- 노드: 근거 검증 -->
+        <rect class="mask" x="488" y="200" width="128" height="64" rx="6" fill="#f8fafc"/>
+        <rect class="n-focal" x="488" y="200" width="128" height="64" rx="6" fill="rgba(15,118,110,0.08)" stroke="#0f766e" stroke-width="1.2"/>
+        <rect class="tg-acc" x="496" y="208" width="20" height="12" rx="2" fill="none" stroke="rgba(15,118,110,0.50)" stroke-width="0.8"/>
+        <text x="506" y="217" class="t-acc" fill="#0f766e" font-size="7" font-weight="500" font-family="&#x27;IBM Plex Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">04</text>
+        <text x="552" y="237.5" class="t-ink" fill="#182454" font-size="13" font-weight="600" font-family="Pretendard, Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif" text-anchor="middle">근거 검증</text>
+        <text x="552" y="253" class="t-muted" fill="#475569" font-size="11" font-weight="400" font-family="Pretendard, Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif" text-anchor="middle">코드 원문과 대조</text>
+        <!-- 노드: 리포트 -->
+        <rect class="mask" x="640" y="200" width="128" height="64" rx="6" fill="#f8fafc"/>
+        <rect class="n-std" x="640" y="200" width="128" height="64" rx="6" fill="#ffffff" stroke="#182454" stroke-width="1"/>
+        <rect class="tg" x="648" y="208" width="20" height="12" rx="2" fill="none" stroke="rgba(24,36,84,0.35)" stroke-width="0.8"/>
+        <text x="658" y="217" class="t-soft" fill="#526077" font-size="7" font-weight="500" font-family="&#x27;IBM Plex Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">05</text>
+        <text x="704" y="237.5" class="t-ink" fill="#182454" font-size="13" font-weight="600" font-family="Pretendard, Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif" text-anchor="middle">리포트</text>
+        <text x="704" y="253" class="t-muted" fill="#475569" font-size="11" font-weight="400" font-family="Pretendard, Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif" text-anchor="middle">판정 · 수정 제안</text>
+        <!-- 노드: 개발자 수정 -->
+        <rect class="mask" x="640" y="344" width="128" height="64" rx="6" fill="#f8fafc"/>
+        <rect class="n-in" x="640" y="344" width="128" height="64" rx="6" fill="rgba(71,85,105,0.10)" stroke="#526077" stroke-width="1"/>
+        <rect class="tg" x="648" y="352" width="20" height="12" rx="2" fill="none" stroke="rgba(24,36,84,0.35)" stroke-width="0.8"/>
+        <text x="658" y="361" class="t-soft" fill="#526077" font-size="7" font-weight="500" font-family="&#x27;IBM Plex Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">사람</text>
+        <text x="704" y="381.5" class="t-ink" fill="#182454" font-size="13" font-weight="600" font-family="Pretendard, Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif" text-anchor="middle">개발자 수정</text>
+        <text x="704" y="397" class="t-muted" fill="#475569" font-size="11" font-weight="400" font-family="Pretendard, Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif" text-anchor="middle">TAKI는 수정 제안만</text>
+        <text x="500" y="152" class="t-muted" fill="#475569" font-size="13" font-weight="400" font-family="&#x27;Instrument Serif&#x27;, &#x27;Noto Serif KR&#x27;, serif" text-anchor="start" font-style="italic">근거를 확인하지 못한 판정은</text>
+        <text x="500" y="172" class="t-muted" fill="#475569" font-size="13" font-weight="400" font-family="&#x27;Instrument Serif&#x27;, &#x27;Noto Serif KR&#x27;, serif" text-anchor="start" font-style="italic">‘검증 불충분’으로 남깁니다</text>
+        <line class="hair" x1="32" y1="432" x2="768" y2="432" stroke="rgba(24,36,84,0.12)" stroke-width="0.8"/>
+        <rect class="n-opt" x="32" y="450" width="20" height="12" rx="2" fill="rgba(24,36,84,0.02)" stroke="#526077" stroke-width="1" stroke-dasharray="4,3"/>
+        <text x="60" y="460.5" class="t-muted" fill="#475569" font-size="12" font-weight="500" font-family="Pretendard, Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif" text-anchor="start">선택 입력</text>
+        <rect class="n-in" x="148" y="450" width="20" height="12" rx="2" fill="rgba(71,85,105,0.10)" stroke="#526077" stroke-width="1"/>
+        <text x="176" y="460.5" class="t-muted" fill="#475569" font-size="12" font-weight="500" font-family="Pretendard, Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif" text-anchor="start">입력 · 사람</text>
+        <rect class="n-focal" x="276" y="450" width="20" height="12" rx="2" fill="rgba(15,118,110,0.08)" stroke="#0f766e" stroke-width="1"/>
+        <text x="304" y="460.5" class="t-muted" fill="#475569" font-size="12" font-weight="500" font-family="Pretendard, Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif" text-anchor="start">판정 전 검증</text>
+        <path class="w" d="M 408,456 H 432" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="5,4"/>
+        <text x="440" y="460.5" class="t-muted" fill="#475569" font-size="12" font-weight="500" font-family="Pretendard, Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif" text-anchor="start">선택 흐름 · 재진단</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
