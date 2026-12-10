@@ -12,6 +12,10 @@
   </p>
 </div>
 
+<video src="https://github.com/user-attachments/assets/88a198a5-5dde-49bd-9c9d-98cd719bf61a" controls muted width="100%"></video>
+
+<sub>영상의 코드와 화면은 진단 흐름을 설명하기 위한 예시이며, 실제 모델의 탐지 성능을 나타내지 않습니다.</sub>
+
 ---
 
 ## Why TAKI?
