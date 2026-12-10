@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 800 480" width="800" height="480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="system-overview-title system-overview-desc" id="system-overview-root">
+        <title id="system-overview-title">TAKI 시스템 구성</title>
+        <desc id="system-overview-desc">웹 사용자는 TAKI Frontend와 TAKI Server를 거쳐, GitHub PR과 CI는 TAKI Server로 진단을 요청하고, Server의 Worker가 TAKI Engine을 실행한다. 터미널에서는 CLI·TUI로 Engine을 직접 실행하며, Engine은 외부 LLM API를 호출한다.</desc>
+        <defs>
+      <style>#system-overview-root { --color-paper: #f8fafc;
+      --color-ink: #182454;
+      --color-muted: #475569;
+      --font-sans: Pretendard, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+      --font-serif: 'Instrument Serif', 'Noto Serif KR', serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      #system-overview-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #system-overview-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#system-overview-root .diagram-container { overflow-x: visible; }
+}
+      @media (prefers-color-scheme: dark) {
+#system-overview-root { --color-paper: #0b1120; --color-ink: #f1f5f9; --color-muted: #94a3b8; }
+}
+      @media (prefers-color-scheme: dark) {
+#system-overview-root .bg, #system-overview-root .mask { fill: #0b1120; }
+      #system-overview-root .mask-z { fill: #121827; }
+      #system-overview-root .n-std { fill: #111a2e; stroke: #cbd5e1; }
+      #system-overview-root .n-in { fill: rgba(148,163,184,0.10); stroke: #8a9ab0; }
+      #system-overview-root .n-opt { fill: rgba(241,245,249,0.02); stroke: #8a9ab0; }
+      #system-overview-root .n-ext { fill: rgba(147,180,255,0.06); stroke: #93b4ff; }
+      #system-overview-root .n-focal { fill: rgba(45,212,191,0.10); stroke: #2dd4bf; }
+      #system-overview-root .zone { fill: rgba(241,245,249,0.03); stroke: rgba(241,245,249,0.16); }
+      #system-overview-root .tg { stroke: rgba(241,245,249,0.35); }
+      #system-overview-root .tg-acc { stroke: rgba(45,212,191,0.55); }
+      #system-overview-root .tg-link { stroke: rgba(147,180,255,0.50); }
+      #system-overview-root .hair { stroke: rgba(241,245,249,0.16); }
+      #system-overview-root .t-ink { fill: #f1f5f9; }
+      #system-overview-root .t-muted { fill: #94a3b8; }
+      #system-overview-root .t-soft { fill: #8a9ab0; }
+      #system-overview-root .t-acc { fill: #2dd4bf; }
+      #system-overview-root .t-link { fill: #93b4ff; }
+      #system-overview-root .w { stroke: #94a3b8; }
+      #system-overview-root .w-acc { stroke: #2dd4bf; }
+      #system-overview-root .w-link { stroke: #93b4ff; }
+      #system-overview-root .m { fill: #94a3b8; }
+      #system-overview-root .m-acc { fill: #2dd4bf; }
+      #system-overview-root .m-link { fill: #93b4ff; }
+}</style>
+          <marker id="system-overview-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="m" points="0 0, 8 3, 0 6" fill="#475569"/></marker>
+          <marker id="system-overview-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="m-acc" points="0 0, 8 3, 0 6" fill="#0f766e"/></marker>
+          <marker id="system-overview-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="m-link" points="0 0, 8 3, 0 6" fill="#254da0"/></marker>
+        </defs>
+        <rect class="bg" width="100%" height="100%" fill="#f8fafc"/>
+        <rect class="zone" x="200" y="32" width="384" height="368" rx="8" fill="rgba(24,36,84,0.025)" stroke="rgba(24,36,84,0.12)" stroke-width="0.8"/>
+        <rect class="mask" x="212" y="26" width="48" height="12" rx="2" fill="#f8fafc"/>
+        <text x="236" y="35" class="t-soft" fill="#526077" font-size="8" font-weight="500" font-family="&#x27;IBM Plex Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.14em">TAKI</text>
+        <path class="w" d="M 176,88 H 224" fill="none" stroke="#475569" stroke-width="1.2" marker-end="url(#system-overview-arrow)"/>
+        <path class="w" d="M 368,88 H 416" fill="none" stroke="#475569" stroke-width="1.2" marker-end="url(#system-overview-arrow)"/>
+        <path class="w-link" d="M 176,204 H 448 Q 456,204 456,196 V 120" fill="none" stroke="#254da0" stroke-width="1.2" marker-end="url(#system-overview-arrow-link)"/>
+        <path class="w-link" d="M 496,120 V 220 Q 496,228 488,228 H 176" fill="none" stroke="#254da0" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#system-overview-arrow-link)"/>
+        <path class="w-acc" d="M 536,120 V 312" fill="none" stroke="#0f766e" stroke-width="1.2" marker-end="url(#system-overview-arrow-accent)"/>
+        <path class="w" d="M 176,344 H 416" fill="none" stroke="#475569" stroke-width="1.2" marker-end="url(#system-overview-arrow)"/>
+        <path class="w-link" d="M 576,344 H 656" fill="none" stroke="#254da0" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#system-overview-arrow-link)"/>
+        <rect class="mask-z" x="238" y="180" width="116" height="16" rx="2" fill="#f2f5f8"/>
+        <text x="296" y="192.5" class="t-soft" fill="#526077" font-size="12" font-weight="500" font-family="Pretendard, Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif" text-anchor="middle">PR 이벤트 · CI 요청</text>
+        <rect class="mask-z" x="246" y="236" width="100" height="16" rx="2" fill="#f2f5f8"/>
+        <text x="296" y="248.5" class="t-soft" fill="#526077" font-size="12" font-weight="500" font-family="Pretendard, Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif" text-anchor="middle">결과 · 배포 판정</text>
+        <rect class="mask-z" x="452" y="264" width="72" height="16" rx="2" fill="#f2f5f8"/>
+        <text x="488" y="276.5" class="t-soft" fill="#526077" font-size="12" font-weight="500" font-family="Pretendard, Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif" text-anchor="middle">Worker 실행</text>
+        <rect class="mask-z" x="266" y="320" width="60" height="16" rx="2" fill="#f2f5f8"/>
+        <text x="296" y="332.5" class="t-soft" fill="#526077" font-size="12" font-weight="500" font-family="Pretendard, Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif" text-anchor="middle">CLI · TUI</text>
+        <rect class="mask" x="588" y="360" width="56" height="16" rx="2" fill="#f8fafc"/>
+        <text x="616" y="372.5" class="t-soft" fill="#526077" font-size="12" font-weight="500" font-family="Pretendard, Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif" text-anchor="middle">코드 일부</text>
+        <!-- 노드: 개발자 · 보안 담당자 -->
+        <rect class="mask" x="32" y="56" width="144" height="64" rx="6" fill="#f8fafc"/>
+        <rect class="n-in" x="32" y="56" width="144" height="64" rx="6" fill="rgba(71,85,105,0.10)" stroke="#526077" stroke-width="1"/>
+        <rect class="tg" x="40" y="64" width="20" height="12" rx="2" fill="none" stroke="rgba(24,36,84,0.35)" stroke-width="0.8"/>
+        <text x="50" y="73" class="t-soft" fill="#526077" font-size="7" font-weight="500" font-family="&#x27;IBM Plex Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">사람</text>
+        <text x="104" y="93.5" class="t-ink" fill="#182454" font-size="13" font-weight="600" font-family="Pretendard, Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif" text-anchor="middle">개발자 · 보안 담당자</text>
+        <text x="104" y="109" class="t-muted" fill="#475569" font-size="11" font-weight="400" font-family="Pretendard, Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif" text-anchor="middle">웹 브라우저</text>
+        <!-- 노드: GitHub · CI -->
+        <rect class="mask" x="32" y="172" width="144" height="72" rx="6" fill="#f8fafc"/>
+        <rect class="n-ext" x="32" y="172" width="144" height="72" rx="6" fill="rgba(37,77,160,0.04)" stroke="#254da0" stroke-width="1" stroke-dasharray="4,3"/>
+        <rect class="tg-link" x="40" y="180" width="20" height="12" rx="2" fill="none" stroke="rgba(37,77,160,0.45)" stroke-width="0.8"/>
+        <text x="50" y="189" class="t-link" fill="#254da0" font-size="7" font-weight="500" font-family="&#x27;IBM Plex Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">외부</text>
+        <text x="104" y="213.5" class="t-ink" fill="#182454" font-size="13" font-weight="600" font-family="Pretendard, Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif" text-anchor="middle">GitHub · CI</text>
+        <text x="104" y="229" class="t-muted" fill="#475569" font-size="11" font-weight="400" font-family="Pretendard, Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif" text-anchor="middle">PR · Quality Gate</text>
+        <!-- 노드: 개발자 -->
+        <rect class="mask" x="32" y="312" width="144" height="64" rx="6" fill="#f8fafc"/>
+        <rect class="n-in" x="32" y="312" width="144" height="64" rx="6" fill="rgba(71,85,105,0.10)" stroke="#526077" stroke-width="1"/>
+        <rect class="tg" x="40" y="320" width="20" height="12" rx="2" fill="none" stroke="rgba(24,36,84,0.35)" stroke-width="0.8"/>
+        <text x="50" y="329" class="t-soft" fill="#526077" font-size="7" font-weight="500" font-family="&#x27;IBM Plex Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">사람</text>
+        <text x="104" y="349.5" class="t-ink" fill="#182454" font-size="13" font-weight="600" font-family="Pretendard, Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif" text-anchor="middle">개발자</text>
+        <text x="104" y="365" class="t-muted" fill="#475569" font-size="11" font-weight="400" font-family="Pretendard, Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif" text-anchor="middle">터미널</text>
+        <!-- 노드: TAKI Frontend -->
+        <rect class="mask" x="224" y="56" width="144" height="64" rx="6" fill="#f8fafc"/>
+        <rect class="n-std" x="224" y="56" width="144" height="64" rx="6" fill="#ffffff" stroke="#182454" stroke-width="1"/>
+        <rect class="tg" x="232" y="64" width="26" height="12" rx="2" fill="none" stroke="rgba(24,36,84,0.35)" stroke-width="0.8"/>
+        <text x="245" y="73" class="t-soft" fill="#526077" font-size="7" font-weight="500" font-family="&#x27;IBM Plex Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">WEB</text>
+        <text x="296" y="93.5" class="t-ink" fill="#182454" font-size="13" font-weight="600" font-family="Pretendard, Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif" text-anchor="middle">TAKI Frontend</text>
+        <text x="296" y="109" class="t-muted" fill="#475569" font-size="11" font-weight="400" font-family="Pretendard, Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif" text-anchor="middle">Vue · 웹 화면</text>
+        <!-- 노드: TAKI Server -->
+        <rect class="mask" x="416" y="56" width="160" height="64" rx="6" fill="#f8fafc"/>
+        <rect class="n-std" x="416" y="56" width="160" height="64" rx="6" fill="#ffffff" stroke="#182454" stroke-width="1"/>
+        <rect class="tg" x="424" y="64" width="26" height="12" rx="2" fill="none" stroke="rgba(24,36,84,0.35)" stroke-width="0.8"/>
+        <text x="437" y="73" class="t-soft" fill="#526077" font-size="7" font-weight="500" font-family="&#x27;IBM Plex Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">API</text>
+        <text x="496" y="93.5" class="t-ink" fill="#182454" font-size="13" font-weight="600" font-family="Pretendard, Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif" text-anchor="middle">TAKI Server</text>
+        <text x="496" y="109" class="t-muted" fill="#475569" font-size="11" font-weight="400" font-family="Pretendard, Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif" text-anchor="middle">API · Worker · DB</text>
+        <!-- 노드: TAKI Engine -->
+        <rect class="mask" x="416" y="312" width="160" height="64" rx="6" fill="#f8fafc"/>
+        <rect class="n-focal" x="416" y="312" width="160" height="64" rx="6" fill="rgba(15,118,110,0.08)" stroke="#0f766e" stroke-width="1.2"/>
+        <rect class="tg-acc" x="424" y="320" width="44" height="12" rx="2" fill="none" stroke="rgba(15,118,110,0.50)" stroke-width="0.8"/>
+        <text x="446" y="329" class="t-acc" fill="#0f766e" font-size="7" font-weight="500" font-family="&#x27;IBM Plex Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">ENGINE</text>
+        <text x="496" y="349.5" class="t-ink" fill="#182454" font-size="13" font-weight="600" font-family="Pretendard, Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif" text-anchor="middle">TAKI Engine</text>
+        <text x="496" y="365" class="t-muted" fill="#475569" font-size="11" font-weight="400" font-family="Pretendard, Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif" text-anchor="middle">진단 · 리포트 생성</text>
+        <!-- 노드: LLM API -->
+        <rect class="mask" x="656" y="312" width="112" height="64" rx="6" fill="#f8fafc"/>
+        <rect class="n-ext" x="656" y="312" width="112" height="64" rx="6" fill="rgba(37,77,160,0.04)" stroke="#254da0" stroke-width="1" stroke-dasharray="4,3"/>
+        <rect class="tg-link" x="664" y="320" width="20" height="12" rx="2" fill="none" stroke="rgba(37,77,160,0.45)" stroke-width="0.8"/>
+        <text x="674" y="329" class="t-link" fill="#254da0" font-size="7" font-weight="500" font-family="&#x27;IBM Plex Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">외부</text>
+        <text x="712" y="349.5" class="t-ink" fill="#182454" font-size="13" font-weight="600" font-family="Pretendard, Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif" text-anchor="middle">LLM API</text>
+        <text x="712" y="365" class="t-muted" fill="#475569" font-size="11" font-weight="400" font-family="Pretendard, Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif" text-anchor="middle">OpenAI 호환</text>
+        <line class="hair" x1="32" y1="432" x2="768" y2="432" stroke="rgba(24,36,84,0.12)" stroke-width="0.8"/>
+        <rect class="n-in" x="32" y="450" width="20" height="12" rx="2" fill="rgba(71,85,105,0.10)" stroke="#526077" stroke-width="1"/>
+        <text x="60" y="460.5" class="t-muted" fill="#475569" font-size="12" font-weight="500" font-family="Pretendard, Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif" text-anchor="start">사람</text>
+        <rect class="n-std" x="116" y="450" width="20" height="12" rx="2" fill="#ffffff" stroke="#182454" stroke-width="1"/>
+        <text x="144" y="460.5" class="t-muted" fill="#475569" font-size="12" font-weight="500" font-family="Pretendard, Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif" text-anchor="start">TAKI 구성 요소</text>
+        <rect class="n-focal" x="264" y="450" width="20" height="12" rx="2" fill="rgba(15,118,110,0.08)" stroke="#0f766e" stroke-width="1"/>
+        <text x="292" y="460.5" class="t-muted" fill="#475569" font-size="12" font-weight="500" font-family="Pretendard, Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif" text-anchor="start">진단 엔진</text>
+        <rect class="n-ext" x="380" y="450" width="20" height="12" rx="2" fill="rgba(37,77,160,0.04)" stroke="#254da0" stroke-width="1" stroke-dasharray="4,3"/>
+        <text x="408" y="460.5" class="t-muted" fill="#475569" font-size="12" font-weight="500" font-family="Pretendard, Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif" text-anchor="start">외부 서비스</text>
+      </svg>
